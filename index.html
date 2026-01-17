@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<link rel="manifest" href="manifest.json">
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+<meta charset="UTF-8">
+<title>Gujarati Letter Pad</title>
+
+<!-- PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<!-- WORD -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html-docx-js/0.4.1/html-docx.min.js"></script>
+
+<style>
+body{
+    font-family: "Shruti","Nirmala UI",Arial;
+    background:#e6e6e6;
+    margin:0;
+}
+
+.toolbar{
+    background:#222;
+    padding:10px;
+    text-align:center;
+}
+
+.toolbar button{
+    padding:10px 16px;
+    margin:4px;
+    font-size:15px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.page{
+    width:210mm;
+    min-height:297mm;
+    background:white;
+    margin:15px auto;
+    padding:20mm;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+.letter-head{
+    border:4px double black;
+    padding:15px;
+    text-align:center;
+}
+
+.letter-head h1{font-size:28px;margin:0;}
+.letter-head h2{font-size:18px;margin:6px 0;}
+.letter-head p{font-size:15px;margin:4px 0;}
+
+.top-row{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+    font-size:16px;
+}
+
+.content{
+    margin-top:35px;
+    font-size:18px;
+    line-height:1.9;
+}
+
+.subject{
+    margin-top:25px;
+    font-weight:bold;
+    font-size:18px;
+    text-align:center;
+    margin-right:30%;
+
+}
+
+.reference{
+    margin-top:10px;
+    font-size:17px;
+    text-align:center;
+    margin-right:30%;
+
+}
+
+.editable{
+    border-bottom:1px dotted #555;
+    padding:2px 6px;
+    display:inline-block;
+}
+
+.no-break{
+    page-break-inside:avoid;
+}
+
+/* 📄 Page Break Control */
+.page-break{
+    page-break-before:always;
+}
+
+/* 📱 Mobile */
+@media(max-width:768px){
+    .page{
+        width:100%;
+        padding:15px;
+    }
+    .top-row{
+        flex-direction:column;
+        gap:8px;
+    }
+    .letter-head h1{font-size:22px;}
+    .letter-head h2{font-size:16px;}
+    .content{font-size:16px;}
+}
+
+/* 🖨️ Print */
+@media print{
+    body{background:none;}
+    .toolbar{display:none;}
+    .page{box-shadow:none;margin:0;}
+}
+</style>
+
+<script>
+function setToday(){
+    const d=new Date();
+    document.getElementById("date").innerText=
+        String(d.getDate()).padStart(2,'0')+"/"+
+        String(d.getMonth()+1).padStart(2,'0')+"/"+
+        d.getFullYear();
+}
+
+function exportPDF(){
+    html2pdf().from(document.getElementById("doc")).set({
+        filename:"Gujarati_Letter.pdf",
+        html2canvas:{scale:2},
+        jsPDF:{format:'a4',orientation:'portrait'}
+    }).save();
+}
+
+function exportWord(){
+    var content=document.getElementById("doc").innerHTML;
+    var converted=htmlDocx.asBlob(content);
+    saveAs(converted,"Gujarati_Letter.docx");
+}
+</script>
+
+</head>
+
+<body onload="setToday()">
+
+<div class="toolbar">
+    <button onclick="exportPDF()">🖨️ PDF</button>
+    <button onclick="exportWord()">💾 Word (.docx)</button>
+</div>
+
+<div id="doc">
+
+<div class="page">
+
+<div class="letter-head">
+    <h1 contentnoteditable="true">તાલુકા પ્રાથમિક શિક્ષણાધિકારીની કચેરી</h1>
+    <h2 contentnoteditable="true">ત્રીજો માળ, તાલુકા પંચાયત નવસારી (જૂના થાણા)</h2>
+    <p contentnoteditable="true">EMAIL : tpeonavsari@gmail.com</p>
+</div>
+
+<div class="top-row">
+    <div>નં. <span class="editable" contenteditable="true">તા.પ્રા.શિ./વશી/૪૮/૨૦૨૫</span></div>
+    <div>તા. <span id="date" class="editable" contenteditable="true"></span></div>
+</div>
+
+<div class="content">
+    પ્રતિ,<br>
+    <span contenteditable="true">જિલ્લા પ્રાથમિક શિક્ષણાધિકારીશ્રી</span><br>
+    <span contenteditable="true">જિલ્લા પંચાયત શિક્ષણ સમિતિ, નવસારી</span>
+</div>
+
+<div class="subject">
+    વિષય :
+    <span class="editable" contenteditable="true">
+        CCC ના ખોટા/બોગસ સર્ટિફિકેટ બાબત
+    </span>
+</div>
+
+<div class="reference">
+    સંદર્ભ :
+    <span class="editable" contenteditable="true">
+        આપના પત્ર ક્રમાંક : ન.શિ.પં/શિક્ષણ/૨૦૨૫
+    </span>
+</div>
+
+<div class="content" contenteditable="true">
+    અહીં બહુ લાંબું લખાણ લખશો તો આપમેળે આગળના પેજમાં ચાલુ રહેશે.
+    તમે અહીં અનેક પેરાગ્રાફ લખી શકો છો.  
+    <br><br>
+    (ટેસ્ટ માટે અહીં ઘણું લખો – page auto break થશે)
+</div>
+
+<div class="content no-break" 
+     style="margin-top:60px; margin-left:60%; width:45%; text-align:center;">
+    આપનો વિશ્વાસુ,<br><br>
+    <strong contenteditable="true">
+        તાલુકા પ્રાથમિક શિક્ષણાધિકારી<br>
+        નવસારી
+    </strong>
+</div>
+
+
+</div>
+</div>
+
+</body>
+</html>
